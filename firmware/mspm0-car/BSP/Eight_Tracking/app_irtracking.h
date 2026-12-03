@@ -1,0 +1,27 @@
+#ifndef _APP_IRTRACKING_H_
+#define _APP_IRTRACKING_H_
+
+
+#include "ti_msp_dl_config.h"
+#include "app_motor.h"
+#include "usart.h"
+
+#define BLACK       1        //黑线black
+#define WHITE       0        //白线white
+
+
+#define u8 uint8_t
+#define u16 uint16_t
+
+#define IR_I2C_ADDR 0x12
+float PID_IR_Calc(float actual_value, int reset);
+void IRI2C_WriteByte(uint8_t addr, uint8_t dat);
+uint8_t IRI2C_ReadByte(uint8_t addr);
+uint8_t IRI2C_ReadAllChannels(void);
+void printf_i2c_data(void);
+void LineWalking(void);
+void LineWalking_Speed(int16_t speed);
+int LineCheck(void);
+
+#endif
+
