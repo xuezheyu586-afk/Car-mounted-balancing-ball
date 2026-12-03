@@ -194,7 +194,7 @@ void Switch_Mode(PidTypeDef *pid, u8 new_mode)
  * 关键: 位置指令只在步进切换时发一次!
  *       运动中只查反馈, 保持时用delay分块+心跳
  * ================================================================ */
-void Mode1_Loop(void)
+void Mode1_Loop(PidTypeDef *pid)
 {
     int step;
     int cur_speed = 0;
@@ -229,7 +229,7 @@ void Mode1_Loop(void)
             /* 运动中也检查按键 (不阻塞) */
             if (Button_Scan())
             {
-                Switch_Mode(NULL, MODE_2);
+                Switch_Mode(pid, MODE_2);
                 return;
             }
         }
@@ -250,7 +250,7 @@ void Mode1_Loop(void)
 
                 if (Button_Scan())
                 {
-                    Switch_Mode(NULL, MODE_2);
+                    Switch_Mode(pid, MODE_2);
                     return;
                 }
             }
@@ -274,7 +274,7 @@ void Mode1_Loop(void)
                 /* 保持期间可按键切换 */
                 if (Button_Scan())
                 {
-                    Switch_Mode(NULL, MODE_2);
+                    Switch_Mode(pid, MODE_2);
                     return;
                 }
             }
@@ -405,7 +405,7 @@ int main(void)
          * ===================================== */
         if (current_mode == MODE_1)
         {
-            Mode1_Loop();
+            Mode1_Loop(&pid_y);
         }
 
         /* =====================================

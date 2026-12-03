@@ -115,7 +115,7 @@ void UART_0_INST_IRQHandler(void)
 
 void uart0_send_string(char* str)
 {
-	while(*str!=0&&str!=0)
+	while(str!=0&&*str!=0)
 	{
 		USART_SendData(*str++);
 	}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+**/Objects/
+**/OBJ/
+**/Listings/
+**/.fang_cloud_tmp_dir/
+*.uvguix.*
+*.uvoptx
+*.axf
+*.hex
+*.map
+*.o
+*.d
+*.crf
